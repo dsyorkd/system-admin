@@ -1,0 +1,15 @@
+{
+  "hosts": {
+    "localhost": {
+      "fqdn": "Spencers-MacBook-Pro.local",
+      "first_seen": "2026-01-04T00:00:00Z",
+      "last_seen": "2026-01-04T00:00:00Z",
+      "tags": ["development", "local"],
+      "active": true
+    }
+  },
+  "metadata": {
+    "total_hosts": 1,
+    "active_hosts": 1
+  }
+}

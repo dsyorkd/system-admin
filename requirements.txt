@@ -1,0 +1,11 @@
+# System Admin Plugin Dependencies
+# Install with: pip install -r requirements.txt
+
+# Required for system monitoring (CPU, memory, disk, network)
+psutil>=5.9.0
+
+# Optional: For enhanced SSH operations (if not using system ssh)
+# paramiko>=3.0.0
+
+# Optional: For YAML configuration files
+# pyyaml>=6.0

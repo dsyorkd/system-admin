@@ -1,0 +1,22 @@
+{
+  "triggers": {
+    "nginx_crashes": {
+      "keywords": ["nginx", "crash", "segfault", "core dump"],
+      "load_patterns": ["recurring-issues"],
+      "load_hosts": "affected"
+    },
+    "high_memory": {
+      "keywords": ["memory", "oom", "out of memory"],
+      "load_patterns": ["common-fixes"],
+      "load_hosts": "all"
+    },
+    "service_down": {
+      "keywords": ["down", "stopped", "inactive", "failed"],
+      "load_patterns": ["recurring-issues", "common-fixes"],
+      "load_hosts": "affected"
+    }
+  },
+  "metadata": {
+    "last_updated": "2026-01-04T00:00:00Z"
+  }
+}

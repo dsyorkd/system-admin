@@ -1,0 +1,9 @@
+{
+  "hostname": "localhost",
+  "snapshots": [],
+  "metadata": {
+    "retention_days": 30,
+    "snapshot_interval_minutes": 60,
+    "last_updated": "2026-01-04T00:00:00Z"
+  }
+}

@@ -1,0 +1,8 @@
+{
+    "name": "system-admin",
+    "description": "A plugin to enable claude as a system admin",
+    "version": "0.0.1",
+    "author": {
+        "name": "Spencer York"
+    }
+}

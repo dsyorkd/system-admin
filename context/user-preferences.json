@@ -1,0 +1,19 @@
+{
+  "preferred_tools": [
+    "curl",
+    "git",
+    "htop",
+    "tmux",
+    "vim"
+  ],
+  "metadata": {
+    "last_updated": "2026-01-04 00:10:58"
+  },
+  "workflow_preferences": {
+    "test_before_deploy": true,
+    "use_strict_mode": true
+  },
+  "coding_style": {
+    "indent": "2 spaces"
+  }
+}

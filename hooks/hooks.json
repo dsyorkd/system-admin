@@ -1,0 +1,114 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "filter": {
+          "skill": "system-admin"
+        },
+        "hooks": [
+          {
+            "type": "script",
+            "script": "${CLAUDE_PLUGIN_ROOT}/hooks/detect-target.sh",
+            "description": "Detect target host(s) from user request"
+          },
+          {
+            "type": "script",
+            "script": "${CLAUDE_PLUGIN_ROOT}/hooks/aggregate-fleet-status.sh",
+            "async": true,
+            "description": "Update fleet status in background"
+          }
+        ]
+      }
+    ],
+    "PreToolCall": [
+      {
+        "filter": {
+          "tool": "ssh-exec.sh"
+        },
+        "hooks": [
+          {
+            "type": "script",
+            "script": "${CLAUDE_PLUGIN_ROOT}/hooks/health-check.sh --host $HOST --quick",
+            "description": "Quick connectivity check before SSH operations"
+          }
+        ]
+      }
+    ],
+    "PostToolCall": [
+      {
+        "filter": {
+          "tool_pattern": "monitor_system|manage_service|disk_management"
+        },
+        "hooks": [
+          {
+            "type": "script",
+            "script": "${CLAUDE_PLUGIN_ROOT}/hooks/alert-thresholds.sh --host $HOST",
+            "async": true,
+            "description": "Check thresholds and generate alerts if needed"
+          }
+        ]
+      }
+    ],
+    "SkillInvoke": [
+      {
+        "filter": {
+          "skill": "system-admin"
+        },
+        "hooks": [
+          {
+            "type": "script",
+            "script": "${CLAUDE_PLUGIN_ROOT}/hooks/inject-system-context-v2.sh",
+            "inject": "prepend"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Evaluate if this subagent should stop. Input: $ARGUMENTS\n\nCheck if:\n- The subagent completed its assigned task\n- Any errors occurred that need fixing\n- Additional context gathering is needed\n\nReturn: {\"decision\": \"approve\" or \"block\", \"reason\": \"explanation\"}"
+          }
+        ]
+      }
+    ],
+    "ConversationEnd": [
+      {
+        "filter": {
+          "skill": "system-admin"
+        },
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Analyze this conversation session and extract learnings for the system-admin skill.\n\nReview the entire conversation and identify:\n\n1. **System Facts** - Any discovered information about the system:\n   - OS details, versions, distributions\n   - Services running, their status, configuration\n   - Network configuration (IPs, interfaces, DNS)\n   - Installed packages and their versions\n   - System configurations (firewall rules, cron jobs, etc.)\n\n2. **Domain Knowledge** - Patterns, practices, and insights:\n   - Common troubleshooting approaches\n   - System-specific quirks or issues\n   - Integration patterns between services\n   - Security considerations\n   - Performance tuning insights\n\n3. **User Preferences** - How the user likes to work:\n   - Preferred tools or commands\n   - Workflow preferences\n   - Naming conventions\n   - Code or configuration style preferences\n\n4. **Command Results** - Important command outputs:\n   - Successful commands and their results\n   - Error patterns and resolutions\n   - Diagnostic information\n\nOutput ONLY valid JSON in this exact format:\n```json\n{\n  \"system_facts\": {\n    \"os\": {},\n    \"services\": {},\n    \"network\": {},\n    \"packages\": {},\n    \"configurations\": {},\n    \"custom\": {}\n  },\n  \"domain_knowledge\": [\n    \"Insight 1: Description of pattern or practice learned\",\n    \"Insight 2: Another learning from this session\"\n  ],\n  \"user_preferences\": {\n    \"preferred_tools\": [],\n    \"workflow_preferences\": {},\n    \"naming_conventions\": {},\n    \"coding_style\": {},\n    \"custom\": {}\n  },\n  \"command_results\": {\n    \"commands\": [],\n    \"notable_outputs\": [],\n    \"errors_resolved\": []\n  }\n}\n```\n\nOnly include non-empty sections. If nothing was learned in a category, use empty objects/arrays.\nBe specific and actionable - capture details that will be useful in future sessions."
+          },
+          {
+            "type": "script",
+            "script": "${CLAUDE_PLUGIN_ROOT}/hooks/update-skill-context.sh"
+          },
+          {
+            "type": "script",
+            "script": "${CLAUDE_PLUGIN_ROOT}/hooks/analyze-patterns.sh",
+            "async": true
+          },
+          {
+            "type": "script",
+            "script": "${CLAUDE_PLUGIN_ROOT}/hooks/update-fleet-analytics.sh",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/stop-hook.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

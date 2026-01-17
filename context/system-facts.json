@@ -1,0 +1,43 @@
+{
+  "os": {
+    "type": "darwin",
+    "version": "25.0.0",
+    "kernel": "Darwin",
+    "architecture": "arm64"
+  },
+  "metadata": {
+    "last_updated": "2026-01-04 00:10:58"
+  },
+  "services": {
+    "test-service": {
+      "status": "running",
+      "description": "Example service for testing"
+    },
+    "nginx": {
+      "status": "active",
+      "port": 80
+    }
+  },
+  "packages": {
+    "jq": "1.6",
+    "bash": "5.0"
+  },
+  "custom": {
+    "command_history": [
+      {
+        "commands": [
+          "ls -la",
+          "uname -a"
+        ],
+        "notable_outputs": [
+          "System is darwin/macOS"
+        ],
+        "errors_resolved": [],
+        "timestamp": "2026-01-04T00:10:20Z"
+      }
+    ]
+  },
+  "network": {
+    "hostname": "macbook-pro.local"
+  }
+}
